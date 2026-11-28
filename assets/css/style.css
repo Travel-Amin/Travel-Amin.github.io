@@ -462,3 +462,11 @@ body,header.site,.path,.form-wrap,details,.contact-card,.rate.card,.stat,.ico{tr
 /* زر الهيرو الثانوي: على خلفية كحلية، لون --navy غير مقروء */
 .hero .btn-line{color:#fff;border-color:rgba(255,255,255,.62)}
 .hero .btn-line:hover{background:#fff;color:var(--navy)}
+
+
+/* استک عکس‌های «من أنا» روی دسکتاپ هم فعال است (main.js همیشه می‌سازدش)،
+   پس فلش‌هایش باید بالای ۷۰۰px دیده شوند؛ وگرنه فقط عکس اول دیده می‌شود. */
+@media(min-width:701px){
+  .pstack~.snav{display:flex}
+  .pstack~.snav .dots{display:flex}
+}
