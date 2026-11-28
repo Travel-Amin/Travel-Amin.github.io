@@ -457,3 +457,8 @@ body,header.site,.path,.form-wrap,details,.contact-card,.rate.card,.stat,.ico{tr
 .btn-submit{width:100%;font-size:1.08rem}
 .faq a{color:var(--gold-ink);text-decoration:underline;text-underline-offset:3px}
 [data-theme="dark"] .faq a{color:var(--gold-2)}
+
+
+/* زر الهيرو الثانوي: على خلفية كحلية، لون --navy غير مقروء */
+.hero .btn-line{color:#fff;border-color:rgba(255,255,255,.62)}
+.hero .btn-line:hover{background:#fff;color:var(--navy)}
