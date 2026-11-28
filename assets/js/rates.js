@@ -2,17 +2,18 @@
   var cfg=(window.SITE_CONFIG&&SITE_CONFIG.rates)||null;
   var grid=document.getElementById("ratesGrid"), meta=document.getElementById("ratesMeta"), retry=document.getElementById("ratesRetry");
   if(!cfg||!grid||!meta||!retry) return;
+  /* fl: رمز العملة بالحروف بدل الإيموجي — ويندوز لا يعرض أعلام الإيموجي ويُظهر مربّعات فارغة */
   var DEFS=[
-    {code:"USD",ar:"الدولار الأمريكي",en:"US Dollar",fl:"🇺🇸",keys:["price_dollar_rl","price_dollar"],titles:["دلار","دلار آمریکا"]},
-    {code:"AED",ar:"الدرهم الإماراتي",en:"UAE Dirham",fl:"🇦🇪",keys:["price_aed"],titles:["درهم امارات","درهم"]},
-    {code:"EUR",ar:"اليورو",en:"Euro",fl:"🇪🇺",keys:["price_eur"],titles:["یورو"]},
-    {code:"KWD",ar:"الدينار الكويتي",en:"Kuwaiti Dinar",fl:"🇰🇼",keys:["price_kwd"],titles:["دینار کویت"]},
-    {code:"SAR",ar:"الريال السعودي",en:"Saudi Riyal",fl:"🇸🇦",keys:["price_sar"],titles:["ریال عربستان","ریال سعودی"]},
-    {code:"QAR",ar:"الريال القطري",en:"Qatari Riyal",fl:"🇶🇦",keys:["price_qar"],titles:["ریال قطر"]},
-    {code:"OMR",ar:"الريال العماني",en:"Omani Rial",fl:"🇴🇲",keys:["price_omr"],titles:["ریال عمان"]},
-    {code:"BHD",ar:"الدينار البحريني",en:"Bahraini Dinar",fl:"🇧🇭",keys:["price_bhd"],titles:["دینار بحرین"]},
-    {code:"IQD",ar:"الدينار العراقي",en:"Iraqi Dinar",fl:"🇮🇶",keys:["price_iqd"],titles:["دینار عراق"]},
-    {code:"GBP",ar:"الجنيه الإسترليني",en:"British Pound",fl:"🇬🇧",keys:["price_gbp"],titles:["پوند","پوند انگلیس"]}
+    {code:"USD",ar:"الدولار الأمريكي",en:"US Dollar",fl:"USD",keys:["price_dollar_rl","price_dollar"],titles:["دلار","دلار آمریکا"]},
+    {code:"AED",ar:"الدرهم الإماراتي",en:"UAE Dirham",fl:"AED",keys:["price_aed"],titles:["درهم امارات","درهم"]},
+    {code:"EUR",ar:"اليورو",en:"Euro",fl:"EUR",keys:["price_eur"],titles:["یورو"]},
+    {code:"KWD",ar:"الدينار الكويتي",en:"Kuwaiti Dinar",fl:"KWD",keys:["price_kwd"],titles:["دینار کویت"]},
+    {code:"SAR",ar:"الريال السعودي",en:"Saudi Riyal",fl:"SAR",keys:["price_sar"],titles:["ریال عربستان","ریال سعودی"]},
+    {code:"QAR",ar:"الريال القطري",en:"Qatari Riyal",fl:"QAR",keys:["price_qar"],titles:["ریال قطر"]},
+    {code:"OMR",ar:"الريال العماني",en:"Omani Rial",fl:"OMR",keys:["price_omr"],titles:["ریال عمان"]},
+    {code:"BHD",ar:"الدينار البحريني",en:"Bahraini Dinar",fl:"BHD",keys:["price_bhd"],titles:["دینار بحرین"]},
+    {code:"IQD",ar:"الدينار العراقي",en:"Iraqi Dinar",fl:"IQD",keys:["price_iqd"],titles:["دینار عراق"]},
+    {code:"GBP",ar:"الجنيه الإسترليني",en:"British Pound",fl:"GBP",keys:["price_gbp"],titles:["پوند","پوند انگلیس"]}
   ];
   function latin(s){return String(s==null?"":s).replace(/[۰-۹]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹".indexOf(d)}).replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)})}
   function num(s){var n=parseFloat(latin(s).replace(/[^\d.]/g,"")); return isFinite(n)?n:NaN}

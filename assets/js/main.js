@@ -207,7 +207,9 @@
     return {enable:enable,disable:disable,size:size,always:row.classList.contains("pstack"),destroy:function(){disable(); if(nav.parentNode) nav.parentNode.removeChild(nav); if(hint.parentNode) hint.parentNode.removeChild(hint)}};
   }
   
-  $$(".g4,.g3,.pstack").forEach(function(r){var s=makeStack(r); if(s) stacks.push(s)});
+  /* فقط مجموعات الصور تُصبح مكدّسًا قابلًا للسحب. شبكات المحتوى (الميزات/الوجهات/الخدمات)
+     تبقى مقروءة بالكامل: كان 3 من 4 بطاقات مخفيًا وراء السحب، وهذا يُخفي معلومة لا يراها الزائر. */
+  $$(".pstack").forEach(function(r){var s=makeStack(r); if(s) stacks.push(s)});
   function applyStacks(){
     var act=[];
     /* کل نوشتن‌ها اول، سپس اندازه‌گیری در فریم بعد؛ تا layout اجباری تکرار نشود */
@@ -229,6 +231,31 @@
     add:function(row){var s=makeStack(row); if(!s) return null; stacks.push(s); if(mq.matches||s.always){s.enable();s.size()}else s.disable(); return s},
     remove:function(s){if(!s) return; s.destroy(); var i=stacks.indexOf(s); if(i>-1) stacks.splice(i,1)}
   };
+
+  // تفاصيل إضافية في النموذج: مطويّة افتراضيًا حتى يبقى النموذج قصيرًا
+  (function(){
+    var b=$("#moreBtn"), box=$("#moreFields");
+    if(!b||!box) return;
+    b.addEventListener("click",function(){
+      var open=box.classList.toggle("hidden")===false;
+      b.setAttribute("aria-expanded",open?"true":"false");
+      b.textContent=open?TA.moreHide:TA.more;
+      if(open){var f=box.querySelector("input,textarea"); if(f&&f.focus) f.focus()}
+    });
+  })();
+
+  // زر واتساب العائم: يختفي عند الوصول إلى قسمي تواصل/حجز كي لا يغطّي المحتوى أو الأزرار
+  (function(){
+    var fab=$(".fab"), targets=$$("#contact,#booking");
+    if(!fab||!targets.length||!("IntersectionObserver" in window)) return;
+    var seen={};
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){seen[en.target.id]=en.isIntersecting});
+      var hide=Object.keys(seen).some(function(k){return seen[k]});
+      fab.classList.toggle("is-hidden",hide);
+    },{rootMargin:"0px 0px -12% 0px"});
+    targets.forEach(function(t){io.observe(t)});
+  })();
 
   // theme toggle
   (function(){

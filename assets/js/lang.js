@@ -16,7 +16,7 @@
       copied:"تم النسخ ✔",copy:"نسخ الرقم",copyPrompt:"انسخ الرقم:",
       toman:"تومان",updated:"آخر تحديث: ",source:" · المصدر: TGJU",
       rateFail:"تعذّر تحميل الأسعار الآن. ",rateStale:"تعذّر التحديث، آخر أسعار محمّلة عند ",
-      arrived:"وصلنا! مطار مشهد الدولي"
+      more:"إضافة تفاصيل (اختياري)",moreHide:"إخفاء التفاصيل"
     },
     en:{
       src:"Source",
@@ -32,7 +32,7 @@
       copied:"Copied ✔",copy:"Copy number",copyPrompt:"Copy the number:",
       toman:"Toman",updated:"Last updated: ",source:" · Source: TGJU",
       rateFail:"Couldn't load the rates right now. ",rateStale:"Couldn't refresh. Showing the rates loaded at ",
-      arrived:"We've landed! Mashhad International Airport"
+      more:"Add details (optional)",moreHide:"Hide the details"
     }
   };
   window.TA_LANG=L; window.TA=T[L];
