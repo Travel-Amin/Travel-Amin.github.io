@@ -218,14 +218,15 @@ header.site .nav{width:100%;padding-inline:.9rem;min-height:64px}
 @media(max-width:780px){.rows{grid-template-columns:1fr}}
 
 /* ===== 8. عن/صور ===== */
-.about{display:grid;grid-template-columns:.82fr 1.18fr;gap:clamp(1.8rem,4vw,3rem);align-items:center}
+.about{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.about>div{max-width:60ch}
 .pwrap{width:100%;max-width:330px;margin-inline:auto}
 .about p{margin-bottom:.85rem;color:var(--ink-2)}
-.about>div>p{max-width:52ch}
+.about>div>p{max-width:56ch}
 .stats{display:flex;flex-wrap:wrap;gap:0 clamp(1.2rem,3vw,2.4rem);margin-top:1.5rem;border-top:1px solid var(--line-gold);padding-top:1rem}
 .stat{flex:1 1 30%;min-width:110px;font-size:var(--t-sm);color:var(--ink-2);line-height:1.5}
 .stat b{display:block;font-size:1.35rem;color:var(--gold-ink);line-height:1.25;font-weight:800}
-@media(max-width:760px){.about{grid-template-columns:1fr;text-align:center}.about p,.about>div>p{margin-inline:auto}.stats{justify-content:center}.stat{text-align:center}}
+@media(max-width:760px){.stats{justify-content:flex-start}}
 
 /* استک عکس‌ها (main.js) */
 .pstack{margin-top:0;overflow:hidden;border-radius:var(--r)}
