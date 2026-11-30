@@ -9,7 +9,7 @@ var SITE_CONFIG = {
   },
   /* أسعار الصرف (TGJU). divisor=10 يحوّل الريال إلى تومان. proxy: عنوان وسيط (اختياري) إذا لم يسمح الخادم بـ CORS */
   rates: {
-    show: ["USD","IQD","BHD","KWD","AED","SAR","QAR","OMR"],   /* الدولار + الدينار العراقي والبحريني والكويتي + الدرهم + الريال السعودي والقطري والعماني */
+    show: ["USD","IQD","KWD","AED"],   /* أربع عملات فقط: الدولار (مرجع) + الدينار العراقي + الدينار الكويتي + الدرهم */
     url: "https://tgju.amirhossein.info/api/price/currency",
     proxy: "https://travelamin-rate.mafia099x.workers.dev/",   /* Cloudflare Worker – المصدر الوحيد للأسعار. عند تغيير الاسم حدّث CSP في index.html و 404.html و _headers أيضًا */
     divisor: 10,

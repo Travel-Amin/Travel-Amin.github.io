@@ -494,3 +494,61 @@ html.js .reveal.is-in{animation:revIn .55s cubic-bezier(.2,.7,.2,1) both}
   background:linear-gradient(100deg,rgba(255,255,255,.05) 20%,rgba(255,255,255,.16) 50%,rgba(255,255,255,.05) 80%);
   background-size:200% 100%;animation:skl 1.5s linear infinite;
 }
+
+
+/* ===== 26. كتابة الكلمات المهمة =====
+   إظهار بقصّ (clip-path) لا بتغيير الحروف: شكل الحروف العربية يبقى صحيحًا،
+   والتخطيط لا يقفز لأن عرض النصّ محفوظ، ولا وميض لأن النصّ موجود دائمًا.
+   لو لم يفهم المتصفح clip-path فلا شيء يُخفى — النصّ يظهر عاديًا. */
+[data-type]{display:inline-block;white-space:nowrap}
+html.js [data-type]{
+  clip-path:inset(0 0 0 100%);
+  animation:typeRtl 760ms steps(26,end) 200ms forwards;
+}
+@keyframes typeRtl{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes typeLtr{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+html[dir="ltr"] [data-type]{animation-name:typeLtr}
+@media(prefers-reduced-motion:reduce){
+  html.js [data-type]{clip-path:none;animation:none}
+}
+
+/* ===== 27. لمس لوکس: عمق، فشردن، بازخورد ===== */
+*{-webkit-tap-highlight-color:transparent}
+
+.btn{transition:transform .16s cubic-bezier(.2,.7,.2,1),background .2s,color .2s,box-shadow .2s}
+.btn:active{transform:translateY(1px) scale(.985)}
+.btn-wa{box-shadow:0 12px 26px rgba(15,125,64,.28),inset 0 1px 0 rgba(255,255,255,.22)}
+.btn-wa:active{box-shadow:0 4px 12px rgba(15,125,64,.30),inset 0 2px 7px rgba(0,0,0,.20)}
+.btn-gold{box-shadow:0 10px 24px rgba(199,154,51,.28),inset 0 1px 0 rgba(255,255,255,.38)}
+.btn-gold:active{box-shadow:inset 0 2px 7px rgba(0,0,0,.16)}
+.btn-line:active{background:rgba(11,27,69,.07)}
+.chip{transition:transform .14s cubic-bezier(.2,.7,.2,1),background .2s,border-color .2s}
+.chip:active{transform:scale(.96)}
+.fab{transition:transform .2s cubic-bezier(.2,.7,.2,1),opacity .25s,box-shadow .2s}
+.fab:active{transform:scale(.93);box-shadow:0 4px 14px rgba(37,211,102,.4)}
+details summary{transition:color .18s}
+details summary:active{color:var(--gold-ink)}
+.snb,.theme-btn,.lang-btn{transition:transform .14s,background .2s,color .2s}
+.snb:active,.theme-btn:active,.lang-btn:active{transform:scale(.92)}
+input,select,textarea{transition:border-color .2s,box-shadow .2s,background .2s}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rgba(199,154,51,.16)}
+.arch img{transform-origin:50% 30%;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.contact-card:active{transform:translateY(1px) scale(.995)}
+
+@media(hover:hover){
+  .path{transition:transform .24s cubic-bezier(.2,.7,.2,1),box-shadow .24s,border-color .24s}
+  .path:hover{transform:translateY(-3px);box-shadow:0 24px 48px rgba(11,27,69,.15);border-color:var(--line-gold)}
+  .row-item{transition:background .22s}
+  .row-item:hover{background:rgba(199,154,51,.055)}
+  .dark .row-item:hover{background:rgba(227,185,79,.075)}
+  details:hover{border-color:var(--line-gold)}
+  .hero-photo:hover .arch img{transform:scale(1.035)}
+  .contact-card:hover{transform:translateY(-3px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .btn,.chip,.fab,.arch img,.path,.contact-card,.row-item{transition:none!important}
+  .path:hover,.contact-card:hover,.hero-photo:hover .arch img{transform:none!important}
+}
+
+/* بطاقات النرخ أقصر، فالقسم يصبح أقصر تلقائيًا مع أربع بطاقات */
+.rate.card{min-height:112px}
