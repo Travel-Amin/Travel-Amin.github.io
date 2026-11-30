@@ -7,6 +7,13 @@
   if(t!=="dark"&&t!=="light"){try{t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}catch(e){t="light"}}
   r.setAttribute("data-theme",t);
 
+  /* صنف js: يفعّل الإظهار التدريجي عند التمرير.
+     CSS يُخفي .reveal فقط تحت html.js، فبدون جافاسكربت يبقى كل المحتوى ظاهرًا. */
+  try{
+    var calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if(!calm&&"IntersectionObserver" in window) r.classList.add("js");
+  }catch(e){}
+
   /* موجة تبديل اللغة: تستأنف الحركة بعد الانتقال */
   try{
     var v=sessionStorage.getItem("ta_langsw");

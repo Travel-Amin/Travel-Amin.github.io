@@ -257,6 +257,32 @@
     targets.forEach(function(t){io.observe(t)});
   })();
 
+  // إظهار تدريجي عند التمرير: كل عنصر .reveal يدخل الشبكة مرة واحدة ثم يُوقف رصده
+  (function(){
+    var els=$$(".reveal");
+    if(!els.length) return;
+    if(!document.documentElement.classList.contains("js")){
+      // بدون حركة: أظهر كل شيء فورًا (احتياط إن لم يُضف الصنف)
+      els.forEach(function(el){el.classList.add("is-in")});
+      return;
+    }
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){en.target.classList.add("is-in");io.unobserve(en.target)}
+      });
+    },{rootMargin:"0px 0px -6% 0px",threshold:.12});
+    els.forEach(function(el){
+      // تأخير بسيط متتابع بين أشقّاء المجموعة نفسها
+      var p=el.parentNode, k=0;
+      if(p){
+        var sibs=Array.prototype.filter.call(p.children,function(c){return c.classList&&c.classList.contains("reveal")});
+        k=Math.max(0,sibs.indexOf(el));
+      }
+      el.style.animationDelay=(Math.min(k,4)*70)+"ms";
+      io.observe(el);
+    });
+  })();
+
   // theme toggle
   (function(){
     var btn=$("#themeBtn"), root=document.documentElement, meta=$("#metaTheme");

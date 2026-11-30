@@ -369,10 +369,13 @@ html[lang="en"] .fab{inset-inline-start:auto;inset-inline-end:14px}
 .swipe-hint{text-align:center;font-size:.84rem;color:var(--muted);margin-top:.5rem}
 @media(min-width:701px){.snav,.dots,.swipe-hint{display:none}}
 
-/* ===== 17. تبديل اللغة (موجة دائرية) ===== */
-html::before,html::after{content:"";position:fixed;pointer-events:none}
-html::after{inset:0;z-index:9997;background:#0B1B45;clip-path:circle(0 at var(--lx,50%) var(--ly,5%))}
-html::before{left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;z-index:9998;border-radius:50%;background:url("../img/logo.jpg") center/cover no-repeat;box-shadow:0 0 0 4px rgba(227,185,79,.75),0 12px 34px rgba(0,0,0,.45);opacity:0;transform:scale(.6)}
+/* ===== 17. تبديل اللغة (موجة دائرية) =====
+   الطبقتان موجودتان فقط أثناء التبديل. قبلاً كانتا دائمًا في DOM، ولو لم يفهم المتصفح
+   clip-path لبقيت طبقة كحلية تغطّي الشاشة كلها — أي صفحة فارغة. */
+html.lang-out::before,html.lang-out::after,
+html.lang-in::before,html.lang-in::after{content:"";position:fixed;pointer-events:none}
+html.lang-out::after,html.lang-in::after{inset:0;z-index:9997;background:#0B1B45;clip-path:circle(0 at var(--lx,50%) var(--ly,5%))}
+html.lang-out::before,html.lang-in::before{left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;z-index:9998;border-radius:50%;background:url("../img/logo.jpg") center/cover no-repeat;box-shadow:0 0 0 4px rgba(227,185,79,.75),0 12px 34px rgba(0,0,0,.45);opacity:0;transform:scale(.6)}
 html.lang-out::after{animation:langWipeIn .42s cubic-bezier(.65,0,.35,1) forwards}
 html.lang-out::before{animation:langLogoIn .36s ease .1s forwards}
 html.lang-in::after{clip-path:circle(150vmax at var(--lx,50%) var(--ly,5%));animation:langWipeOut .62s cubic-bezier(.65,0,.35,1) .18s forwards}
@@ -381,8 +384,9 @@ html.lang-in::before{opacity:1;transform:scale(1);animation:langLogoOut .4s ease
 @keyframes langWipeOut{from{clip-path:circle(150vmax at var(--lx,50%) var(--ly,5%))}to{clip-path:circle(0 at var(--lx,50%) var(--ly,5%))}}
 @keyframes langLogoIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
 @keyframes langLogoOut{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.18)}}
+/* Html: إعادة اللغة: حجم وترتيب العناصر حسب الصفحة */
 @supports (background-image:image-set(url(x) type("image/webp"))){
-  html::before{background-image:image-set(url("../img/logo.webp") type("image/webp"))}
+  html.lang-out::before,html.lang-in::before{background-image:image-set(url("../img/logo.webp") type("image/webp"))}
 }
 
 /* ===== 18. الصفحات القانونية ===== */
@@ -447,7 +451,7 @@ body,header.site,.path,.form-wrap,details,.contact-card,.rate.card,.stat,.ico{tr
 /* ===== 22. کاهش حرکت ===== */
 @media(prefers-reduced-motion:reduce){
   *{scroll-behavior:auto!important;animation:none!important;transition:none!important}
-  html::before,html::after{display:none!important}
+  html.lang-out::before,html.lang-out::after,html.lang-in::before,html.lang-in::after{display:none!important}
 }
 
 
@@ -470,4 +474,23 @@ body,header.site,.path,.form-wrap,details,.contact-card,.rate.card,.stat,.ico{tr
 @media(min-width:701px){
   .pstack~.snav{display:flex}
   .pstack~.snav .dots{display:flex}
+}
+
+
+/* ===== 24. ظهور تدريجي عند التمرير =====
+   المحتوى ظاهر افتراضيًا؛ الإخفاء مشروط بصنف js الذي يضيفه pre.js فقط
+   عند توفّر IntersectionObserver وغياب «تقليل الحركة». */
+html.js .reveal{opacity:0}
+html.js .reveal.is-in{animation:revIn .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes revIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+  html.js .reveal{opacity:1!important;transform:none!important;transition:none!important}
+}
+
+/* ===== 25. هيكل عظمي لصورة الهيرو أثناء تنزيلها =====
+   الصورة تُغطّي هذا الشريط بمجرد أن تُرسم، فلا حاجة لجافاسكربت لإخفائه. */
+.arch::before{
+  content:"";position:absolute;inset:0;z-index:0;
+  background:linear-gradient(100deg,rgba(255,255,255,.05) 20%,rgba(255,255,255,.16) 50%,rgba(255,255,255,.05) 80%);
+  background-size:200% 100%;animation:skl 1.5s linear infinite;
 }
